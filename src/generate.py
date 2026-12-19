@@ -1,0 +1,106 @@
+"""Génère un nouveau post (texte + image) avec l'API Claude.
+
+Usage : python src/generate.py
+Écrit le post dans posts/AAAA-MM-JJ/ (post.json + image.png) et l'ajoute à data/historique.json.
+"""
+
+import json
+import random
+import sys
+from datetime import date
+from pathlib import Path
+
+import anthropic
+from pydantic import BaseModel, Field
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render import render  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+HISTORIQUE = ROOT / "data" / "historique.json"
+
+CATEGORIES = [
+    "Budget", "Épargne", "Placements", "Dettes", "Impôts",
+    "Maison", "Retraite", "Consommation", "Crédit", "Psychologie de l'argent",
+]
+
+SYSTEME = """Tu écris pour @cenne.par.cenne, un compte Instagram de finance personnelle pour le Québec.
+Public : jeunes adultes québécois (20 à 40 ans) qui veulent mieux gérer leur argent.
+Ton : accessible, encourageant, une touche d'humour, en français québécois naturel (tutoiement, expressions
+d'ici avec modération : « char », « magasiner », « pis »). Jamais vulgaire.
+
+Règles de contenu :
+- Un seul conseil concret et exact par post, adapté au Canada et au Québec (CELI, REER, CELIAPP, RRQ, Revenu Québec, ARC...).
+- N'invente aucun chiffre. Si tu cites un plafond ou un taux qui change chaque année, reste général
+  ou mentionne l'année uniquement si tu en es certain.
+- Pas de conseil personnalisé de placement, pas de promesse de rendement, pas de produit ou d'institution nommée.
+- Titre : 45 à 70 caractères, accrocheur.
+- Points : exactement 3, chacun de 40 à 85 caractères, sans emoji.
+- Légende : 3 courts paragraphes (450 à 800 caractères), quelques emojis, se termine par un appel à l'action
+  (commenter, sauvegarder ou partager).
+- Hashtags : 6 à 8, en minuscules sauf sigles, incluant toujours #financepersonnelle et #quebec."""
+
+
+class Post(BaseModel):
+    categorie: str = Field(description="Une des catégories proposées")
+    titre: str
+    points: list[str]
+    legende: str
+    hashtags: list[str]
+
+
+def charger_historique() -> list[dict]:
+    if HISTORIQUE.exists():
+        return json.loads(HISTORIQUE.read_text(encoding="utf-8"))
+    return []
+
+
+def generer_post(historique: list[dict]) -> Post:
+    recents = [h["titre"] for h in historique[-40:]]
+    cats_recentes = [h["categorie"] for h in historique[-3:]]
+    choix = [c for c in CATEGORIES if c not in cats_recentes] or CATEGORIES
+    categorie = random.choice(choix)
+
+    demande = (
+        f"Écris le prochain post dans la catégorie « {categorie} ».\n\n"
+        "Sujets déjà publiés (ne les répète pas, trouve un angle nouveau) :\n"
+        + ("\n".join(f"- {t}" for t in recents) if recents else "- aucun pour l'instant")
+    )
+
+    client = anthropic.Anthropic()
+    reponse = client.messages.parse(
+        model="claude-opus-5-5",
+        max_tokens=16000,
+        system=SYSTEME,
+        messages=[{"role": "user", "content": demande}],
+        output_format=Post,
+        output_config={"effort": "medium"},
+    )
+    if reponse.stop_reason == "refusal" or reponse.parsed_output is None:
+        raise RuntimeError(f"Génération impossible (stop_reason={reponse.stop_reason})")
+    post = reponse.parsed_output
+    if len(post.points) != 3:
+        post.points = post.points[:3]
+    return post
+
+
+def main() -> Path:
+    historique = charger_historique()
+    post = generer_post(historique)
+
+    dossier = ROOT / "posts" / date.today().isoformat()
+    dossier.mkdir(parents=True, exist_ok=True)
+    data = post.model_dump()
+    (dossier / "post.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    render(data, dossier / "image.png")
+
+    historique.append({"date": date.today().isoformat(), "categorie": post.categorie, "titre": post.titre})
+    HISTORIQUE.parent.mkdir(parents=True, exist_ok=True)
+    HISTORIQUE.write_text(json.dumps(historique, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(f"Post créé : {dossier}")
+    return dossier
+
+
+if __name__ == "__main__":
+    main()

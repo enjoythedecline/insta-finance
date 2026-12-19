@@ -1,0 +1,4 @@
+anthropic>=0.75
+pillow>=11
+pydantic>=2
+requests>=2.32

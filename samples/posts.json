@@ -1,0 +1,57 @@
+[
+  {
+    "categorie": "Budget",
+    "titre": "La règle 50/30/20 pour faire ton budget en 5 minutes",
+    "points": [
+      "50 % de ta paie nette pour l'essentiel : loyer, épicerie, transport",
+      "30 % pour tes envies : sorties, abonnements, voyages",
+      "20 % pour ton futur : épargne, dettes, CELI"
+    ],
+    "legende": "Faire un budget, ça n'a pas besoin d'être compliqué 🧮\n\nLa règle 50/30/20 te donne un point de départ simple. Prends ta paie nette, sépare-la en trois, pis ajuste selon ta réalité. À Montréal, le loyer dépasse souvent les 50 % ? C'est normal d'adapter, l'important c'est de garder une part pour ton futur.\n\nTu utilises déjà une méthode de budget ? Dis-le en commentaire 👇",
+    "hashtags": ["#financepersonnelle", "#budget", "#quebec", "#argent", "#epargne", "#educationfinanciere"]
+  },
+  {
+    "categorie": "Placements",
+    "titre": "CELI ou REER : lequel choisir en premier ?",
+    "points": [
+      "CELI : pas de déduction, mais tes gains et tes retraits sont libres d'impôt",
+      "REER : déduction d'impôt maintenant, mais imposé quand tu retires",
+      "Revenu plus bas aujourd'hui ? Le CELI est souvent gagnant"
+    ],
+    "legende": "La grande question que tout le monde se pose 🤔\n\nLe CELI et le REER sont deux outils puissants, mais ils ne servent pas exactement la même chose. En gros : si tu penses gagner plus à la retraite qu'aujourd'hui, le CELI a souvent l'avantage. Si ton revenu est élevé maintenant, le REER te donne un beau remboursement.\n\nChaque situation est différente, alors parles-en avec un conseiller si tu hésites.\n\nTu as déjà les deux ? 👇",
+    "hashtags": ["#CELI", "#REER", "#financepersonnelle", "#quebec", "#placements", "#retraite"]
+  },
+  {
+    "categorie": "Épargne",
+    "titre": "Ton fonds d'urgence, c'est ta meilleure assurance",
+    "points": [
+      "Vise 3 à 6 mois de dépenses essentielles",
+      "Garde-le dans un compte épargne à intérêt élevé, séparé de ton compte chèque",
+      "Commence petit : 25 $ par paie, c'est déjà un début"
+    ],
+    "legende": "Perte d'emploi, char qui brise, dentiste imprévu... 🚗💥\n\nUn fonds d'urgence, c'est ce qui t'évite de sortir la carte de crédit quand la vie te lance une balle courbe. Pas besoin de l'avoir au complet demain matin. Automatise un petit montant à chaque paie et laisse-le grossir tranquillement.\n\nSauvegarde ce post pour te le rappeler 📌",
+    "hashtags": ["#fondsdurgence", "#epargne", "#financepersonnelle", "#quebec", "#budget", "#argent"]
+  },
+  {
+    "categorie": "Dettes",
+    "titre": "Paie ta carte de crédit au complet, chaque mois",
+    "points": [
+      "Le taux d'intérêt d'une carte tourne souvent autour de 20 % par année",
+      "Payer juste le minimum peut te coûter des centaines de dollars",
+      "Programme un paiement automatique du solde complet"
+    ],
+    "legende": "Le paiement minimum, c'est un piège 🪤\n\nQuand tu payes seulement le minimum, les intérêts s'accumulent sur le reste de ton solde. À environ 20 % par année, ça monte vite. La carte de crédit est un super outil pour bâtir ton dossier de crédit, à condition de la payer au complet.\n\nTu as déjà réussi à te sortir d'une dette de carte ? Raconte-nous 👇",
+    "hashtags": ["#cartedecredit", "#dettes", "#financepersonnelle", "#quebec", "#credit", "#argent"]
+  },
+  {
+    "categorie": "Maison",
+    "titre": "Le CELIAPP, l'outil méconnu pour ta première maison",
+    "points": [
+      "Jusqu'à 8 000 $ par année, 40 000 $ au total",
+      "Tes cotisations sont déductibles d'impôt, comme un REER",
+      "Les retraits pour acheter ta première maison sont libres d'impôt"
+    ],
+    "legende": "Tu rêves d'acheter ta première propriété ? 🏡\n\nLe CELIAPP combine le meilleur du REER et du CELI : une déduction quand tu cotises, et aucun impôt quand tu retires pour ta maison. Même si ton projet est dans quelques années, ouvrir le compte tôt te permet d'accumuler des droits de cotisation.\n\nPartage ce post à quelqu'un qui magasine une maison 🔑",
+    "hashtags": ["#CELIAPP", "#premieremaison", "#immobilier", "#financepersonnelle", "#quebec", "#epargne"]
+  }
+]
