@@ -108,6 +108,9 @@ def main() -> Path:
 
 
 if __name__ == "__main__":
+    if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        sys.exit("ERREUR : le secret ANTHROPIC_API_KEY est vide ou introuvable. "
+                 "Crée-le dans Settings > Secrets and variables > Actions > onglet Secrets > Repository secrets.")
     try:
         main()
     except anthropic.AuthenticationError:
