@@ -50,8 +50,10 @@ def publier(dossier: Path) -> str:
         f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/main"
     )
     post = json.loads((dossier / "post.json").read_text(encoding="utf-8"))
-    url_image = f"{base}/{dossier.as_posix()}/image.jpg"
-    attendre_image(url_image)
+    images = sorted(p.name for p in dossier.glob("[0-9][0-9].jpg")) or ["image.jpg"]
+    urls = [f"{base}/{dossier.as_posix()}/{nom}" for nom in images]
+    for url in urls:
+        attendre_image(url)
 
     ig_id = os.environ.get("IG_USER_ID")
     if not ig_id:
@@ -59,21 +61,41 @@ def publier(dossier: Path) -> str:
         ig_id = moi["user_id"]
     compte = _verifier(requests.get(f"{API}/{ig_id}", params={"fields": "username"}, headers=entete, timeout=30))
 
-    conteneur = _verifier(requests.post(
-        f"{API}/{ig_id}/media",
-        headers=entete,
-        data={"image_url": url_image, "caption": legende_complete(post)},
-        timeout=60,
-    ))["id"]
+    def creer(donnees: dict) -> str:
+        """Crée un conteneur ; réessaie sans texte alternatif si l'API le refuse."""
+        r = requests.post(f"{API}/{ig_id}/media", headers=entete, data=donnees, timeout=60)
+        if r.status_code >= 400 and "alt_text" in donnees:
+            donnees = {k: v for k, v in donnees.items() if k != "alt_text"}
+            r = requests.post(f"{API}/{ig_id}/media", headers=entete, data=donnees, timeout=60)
+        return _verifier(r)["id"]
 
-    # Attendre que Meta ait traité l'image
-    for _ in range(30):
-        etat = _verifier(requests.get(f"{API}/{conteneur}", params={"fields": "status_code"}, headers=entete, timeout=30))
-        if etat.get("status_code") == "FINISHED":
-            break
-        if etat.get("status_code") == "ERROR":
-            raise RuntimeError(f"Instagram a refusé l'image : {etat}")
-        time.sleep(5)
+    def attendre(conteneur: str) -> None:
+        for _ in range(30):
+            etat = _verifier(requests.get(f"{API}/{conteneur}", params={"fields": "status_code"}, headers=entete, timeout=30))
+            if etat.get("status_code") == "FINISHED":
+                return
+            if etat.get("status_code") == "ERROR":
+                raise RuntimeError(f"Instagram a refusé le contenu : {etat}")
+            time.sleep(5)
+
+    alt = post.get("texte_alt")
+    if len(urls) == 1:
+        donnees = {"image_url": urls[0], "caption": legende_complete(post)}
+        if alt:
+            donnees["alt_text"] = alt
+        conteneur = creer(donnees)
+    else:
+        enfants = []
+        for url in urls[:10]:  # Instagram accepte 10 diapos au maximum
+            donnees = {"image_url": url, "is_carousel_item": "true"}
+            if alt:
+                donnees["alt_text"] = alt
+            enfants.append(creer(donnees))
+        for enfant in enfants:
+            attendre(enfant)
+        conteneur = creer({"media_type": "CAROUSEL", "children": ",".join(enfants),
+                           "caption": legende_complete(post)})
+    attendre(conteneur)
 
     media = _verifier(requests.post(
         f"{API}/{ig_id}/media_publish", headers=entete, data={"creation_id": conteneur}, timeout=60,

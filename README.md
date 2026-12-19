@@ -2,9 +2,10 @@
 
 Génère et publie automatiquement des posts de finance personnelle (Québec) pour @cenne.par.cenne, 3 fois par semaine.
 
-- `src/render.py` : crée l'image 1080 x 1350 (vert sapin, crème, doré).
-- `src/generate.py` : rédige un post avec l'API Claude, crée l'image, met à jour `data/historique.json`.
-- `src/publish.py` : publie un post via l'API Instagram (connexion unifiée, sans page Facebook).
+- `src/render.py` : crée les diapos du carrousel en 1080 x 1350 (couverture, 4-5 étapes, diapo finale), vert sapin, crème et doré.
+- `src/profil.py` : crée l'image de profil (`marque/profil.jpg`).
+- `src/generate.py` : rédige un carrousel avec l'API Claude (mots-clés et texte alternatif inclus), crée les images, met à jour `data/historique.json`.
+- `src/publish.py` : publie le carrousel via l'API Instagram (connexion unifiée, sans page Facebook).
 - `.github/workflows/publier.yml` : génère et publie lundi, mercredi et vendredi à 11 h (Montréal).
 - `src/rapport.py` et `.github/workflows/rapport.yml` : rapport chaque dimanche à 9 h dans `rapports/` (abonnés, vues, engagement par post).
 - `samples/` : premier lot de 5 posts pour valider le style.
