@@ -108,4 +108,16 @@ def main() -> Path:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except anthropic.AuthenticationError:
+        sys.exit("ERREUR : clé ANTHROPIC_API_KEY invalide ou absente. Vérifie le secret GitHub.")
+    except anthropic.PermissionDeniedError as e:
+        sys.exit(f"ERREUR : accès refusé par l'API Claude ({e.message}).")
+    except anthropic.BadRequestError as e:
+        msg = e.message
+        if "credit" in msg.lower():
+            sys.exit("ERREUR : plus de crédit sur la Console Claude. Ajoute du crédit dans Billing.")
+        sys.exit(f"ERREUR : requête refusée par l'API Claude ({msg}).")
+    except anthropic.APIStatusError as e:
+        sys.exit(f"ERREUR : l'API Claude a répondu {e.status_code} ({e.message}).")
