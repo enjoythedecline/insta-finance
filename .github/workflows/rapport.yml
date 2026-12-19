@@ -1,0 +1,37 @@
+name: Rapport hebdomadaire
+
+on:
+  schedule:
+    # Dimanche à 9 h (heure de Montréal, 14 h UTC en hiver)
+    - cron: "0 14 * * 0"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+
+jobs:
+  rapport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Créer le rapport
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_API_HOST: ${{ vars.IG_API_HOST }}
+        run: python src/rapport.py
+      - name: Enregistrer le rapport
+        run: |
+          git config user.name "cenne-bot"
+          git config user.email "cenne-bot@users.noreply.github.com"
+          git add rapports data
+          git commit -m "Rapport du $(date +%F)" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main

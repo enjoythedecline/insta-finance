@@ -6,6 +6,7 @@ Génère et publie automatiquement des posts de finance personnelle (Québec) po
 - `src/generate.py` : rédige un post avec l'API Claude, crée l'image, met à jour `data/historique.json`.
 - `src/publish.py` : publie un post via l'API Instagram (connexion unifiée, sans page Facebook).
 - `.github/workflows/publier.yml` : génère et publie lundi, mercredi et vendredi à 11 h (Montréal).
+- `src/rapport.py` et `.github/workflows/rapport.yml` : rapport chaque dimanche à 9 h dans `rapports/` (abonnés, vues, engagement par post).
 - `samples/` : premier lot de 5 posts pour valider le style.
 
 ## Secrets GitHub à configurer
@@ -25,5 +26,3 @@ pip install -r requirements.txt
 export ANTHROPIC_API_KEY=...   # clé de la Console Claude
 python src/generate.py
 ```
-
-Prochaine étape : rapport hebdomadaire des vues et abonnés.

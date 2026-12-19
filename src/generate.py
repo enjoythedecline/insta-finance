@@ -82,6 +82,8 @@ def generer_post(historique: list[dict]) -> Post:
     post = reponse.parsed_output
     if len(post.points) != 3:
         post.points = post.points[:3]
+    # Un hashtag ne peut pas contenir d'espace
+    post.hashtags = ["#" + h.lstrip("#").replace(" ", "") for h in post.hashtags]
     return post
 
 
