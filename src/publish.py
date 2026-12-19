@@ -6,7 +6,7 @@ Variables d'environnement :
   IMAGE_BASE_URL    adresse publique de la racine du dépôt, par exemple
                     https://raw.githubusercontent.com/enjoythedecline/insta-finance/main
                     (par défaut, construite à partir de GITHUB_REPOSITORY)
-  IG_API_VERSION    version de l'API (par défaut v25.0)
+  IG_API_VERSION    version de l'API (par défaut v27.0)
   IG_API_HOST       graph.facebook.com (connexion unifiée, par défaut) ou graph.instagram.com
   IG_USER_ID        identifiant du compte Instagram (obligatoire avec graph.facebook.com)
 """
@@ -20,7 +20,7 @@ from pathlib import Path
 import requests
 
 HOTE = os.environ.get("IG_API_HOST") or "graph.facebook.com"
-API = f"https://{HOTE}/{os.environ.get('IG_API_VERSION') or 'v25.0'}"
+API = f"https://{HOTE}/{os.environ.get('IG_API_VERSION') or 'v27.0'}"
 
 
 def _verifier(r: requests.Response) -> dict:
