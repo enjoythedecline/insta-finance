@@ -107,5 +107,5 @@ def render(post: dict, sortie: Path) -> Path:
     d.text((W - MARGE, H - 75), "Sauvegarde ce post", font=police_s, fill=(200, 220, 205), anchor="rm")
 
     sortie.parent.mkdir(parents=True, exist_ok=True)
-    img.save(sortie, "PNG", optimize=True)
+    img.save(sortie, "JPEG", quality=92)  # Instagram accepte seulement le JPEG
     return sortie

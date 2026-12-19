@@ -1,10 +1,11 @@
 """Génère un nouveau post (texte + image) avec l'API Claude.
 
 Usage : python src/generate.py
-Écrit le post dans posts/AAAA-MM-JJ/ (post.json + image.png) et l'ajoute à data/historique.json.
+Écrit le post dans posts/AAAA-MM-JJ/ (post.json + image.jpg) et l'ajoute à data/historique.json.
 """
 
 import json
+import os
 import random
 import sys
 from datetime import date
@@ -92,13 +93,17 @@ def main() -> Path:
     dossier.mkdir(parents=True, exist_ok=True)
     data = post.model_dump()
     (dossier / "post.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    render(data, dossier / "image.png")
+    render(data, dossier / "image.jpg")
 
     historique.append({"date": date.today().isoformat(), "categorie": post.categorie, "titre": post.titre})
     HISTORIQUE.parent.mkdir(parents=True, exist_ok=True)
     HISTORIQUE.write_text(json.dumps(historique, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"Post créé : {dossier}")
+    sortie_gh = os.environ.get("GITHUB_OUTPUT")
+    if sortie_gh:
+        with open(sortie_gh, "a", encoding="utf-8") as f:
+            f.write(f"dossier={dossier.relative_to(ROOT)}\n")
     return dossier
 
 

@@ -1,0 +1,48 @@
+name: Publier un post
+
+on:
+  schedule:
+    # Lundi, mercredi et vendredi à 11 h (heure de Montréal, 16 h UTC en hiver)
+    - cron: "0 16 * * 1,3,5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Générer le post
+        id: gen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python src/generate.py
+
+      - name: Enregistrer le post dans le dépôt
+        run: |
+          git config user.name "cenne-bot"
+          git config user.email "cenne-bot@users.noreply.github.com"
+          git add posts data
+          git commit -m "Post du $(date +%F)"
+          git push
+
+      - name: Publier sur Instagram
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python src/publish.py "${{ steps.gen.outputs.dossier }}"
+
+      - name: Enregistrer l'identifiant Instagram
+        run: |
+          git add posts
+          git commit -m "Publié : ${{ steps.gen.outputs.dossier }}" || true
+          git push
