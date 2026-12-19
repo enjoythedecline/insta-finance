@@ -7,6 +7,8 @@ Variables d'environnement :
                     https://raw.githubusercontent.com/enjoythedecline/insta-finance/main
                     (par défaut, construite à partir de GITHUB_REPOSITORY)
   IG_API_VERSION    version de l'API (par défaut v25.0)
+  IG_API_HOST       graph.facebook.com (connexion unifiée, par défaut) ou graph.instagram.com
+  IG_USER_ID        identifiant du compte Instagram (obligatoire avec graph.facebook.com)
 """
 
 import json
@@ -17,7 +19,8 @@ from pathlib import Path
 
 import requests
 
-API = f"https://graph.instagram.com/{os.environ.get('IG_API_VERSION', 'v25.0')}"
+HOTE = os.environ.get("IG_API_HOST") or "graph.facebook.com"
+API = f"https://{HOTE}/{os.environ.get('IG_API_VERSION') or 'v25.0'}"
 
 
 def _verifier(r: requests.Response) -> dict:
@@ -50,8 +53,11 @@ def publier(dossier: Path) -> str:
     url_image = f"{base}/{dossier.as_posix()}/image.jpg"
     attendre_image(url_image)
 
-    moi = _verifier(requests.get(f"{API}/me", params={"fields": "user_id,username"}, headers=entete, timeout=30))
-    ig_id = moi["user_id"]
+    ig_id = os.environ.get("IG_USER_ID")
+    if not ig_id:
+        moi = _verifier(requests.get(f"{API}/me", params={"fields": "user_id"}, headers=entete, timeout=30))
+        ig_id = moi["user_id"]
+    compte = _verifier(requests.get(f"{API}/{ig_id}", params={"fields": "username"}, headers=entete, timeout=30))
 
     conteneur = _verifier(requests.post(
         f"{API}/{ig_id}/media",
@@ -75,7 +81,7 @@ def publier(dossier: Path) -> str:
 
     post["instagram_media_id"] = media
     (dossier / "post.json").write_text(json.dumps(post, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Publié sur @{moi.get('username')} : média {media}")
+    print(f"Publié sur @{compte.get('username')} : média {media}")
     return media
 
 
