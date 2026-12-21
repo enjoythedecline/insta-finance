@@ -3,7 +3,7 @@ name: Rapport hebdomadaire
 on:
   schedule:
     # Dimanche à 9 h (heure de Montréal, 14 h UTC en hiver)
-    - cron: "0 14 * * 0"
+    - cron: "41 13 * * 0"
   workflow_dispatch: {}
 
 permissions:

@@ -2,8 +2,8 @@ name: Publier un post
 
 on:
   schedule:
-    # Lundi, mercredi et vendredi à 11 h (heure de Montréal, 16 h UTC en hiver)
-    - cron: "0 16 * * 1,3,5"
+    # Lundi, mercredi et vendredi vers 10 h 23 (heure de Montréal). Minute décalée : GitHub retarde moins les tâches hors des heures pile.
+    - cron: "23 15 * * 1,3,5"
   workflow_dispatch: {}
 
 permissions:
