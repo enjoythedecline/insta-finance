@@ -1,0 +1,45 @@
+{
+  "categorie": "Impôts",
+  "titre": "Petit salaire? Produis ta déclaration quand même",
+  "accroche": "Tu pourrais laisser de l'argent sur la table.",
+  "diapos": [
+    {
+      "titre": "Pas d'impôt à payer? Déclare pareil",
+      "texte": "Même avec un petit revenu, ou aucun, produire tes déclarations au fédéral et au Québec ouvre la porte à plusieurs crédits."
+    },
+    {
+      "titre": "Le crédit d'impôt pour solidarité",
+      "texte": "Versé par Revenu Québec, il aide les ménages à revenu faible ou modeste. Pour le recevoir, ta déclaration du Québec doit être produite."
+    },
+    {
+      "titre": "Le crédit pour la TPS/TVH",
+      "texte": "Côté fédéral, l'ARC calcule ton admissibilité à partir de ta déclaration. Pas de déclaration, pas de versements trimestriels."
+    },
+    {
+      "titre": "Tes droits REER s'accumulent",
+      "texte": "Ton revenu gagné déclaré génère des droits de cotisation REER. Même si tu cotises pas tout de suite, ils se reportent aux années suivantes."
+    },
+    {
+      "titre": "Note la date limite",
+      "texte": "Pour la plupart des gens, c'est le 30 avril. En retard avec un solde à payer? Des pénalités et des intérêts peuvent s'ajouter."
+    }
+  ],
+  "legende": "Ta déclaration de revenus, c'est pas juste pour payer de l'impôt : c'est souvent ce qui te donne accès à de l'argent! 💸 Étudiant, temps partiel, petite année? C'est justement là que ça vaut le plus la peine.\n\nLe crédit d'impôt pour solidarité au Québec, le crédit pour la TPS/TVH au fédéral, tes droits REER qui s'accumulent... tout ça part de tes déclarations. Les gouvernements peuvent pas te verser ce qu'ils savent pas que tu as droit de recevoir. 🤷\n\nBref, même si tu penses que t'as rien à déclarer, prends le temps de le faire avant la date limite. Ton toi du futur va te remercier. 🙌 Sauvegarde ce post pour la saison des impôts et partage-le à quelqu'un qui pense que c'est inutile de déclarer!",
+  "hashtags": [
+    "#financepersonnelle",
+    "#quebec",
+    "#impots",
+    "#declarationderevenus",
+    "#revenuquebec",
+    "#REER",
+    "#budget"
+  ],
+  "mots_cles": [
+    "déclaration de revenus",
+    "impôts Québec",
+    "crédit d'impôt solidarité",
+    "crédit TPS",
+    "REER débutant"
+  ],
+  "texte_alt": "Carrousel en 5 étapes expliquant pourquoi produire sa déclaration de revenus même avec un petit revenu : crédit d'impôt pour solidarité, crédit pour la TPS/TVH, droits REER et date limite du 30 avril."
+}
