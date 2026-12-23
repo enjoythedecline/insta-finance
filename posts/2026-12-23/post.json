@@ -1,0 +1,45 @@
+{
+  "categorie": "Crédit",
+  "titre": "Ton dossier de crédit : vérifie-le gratis en 5 étapes",
+  "accroche": "Le consulter ne fait pas baisser ta cote, promis.",
+  "diapos": [
+    {
+      "titre": "Dossier ou cote : c'est quoi?",
+      "texte": "Le dossier, c'est l'historique de tes comptes et de tes paiements. La cote, c'est le chiffre calculé à partir de ce dossier."
+    },
+    {
+      "titre": "Deux agences, deux dossiers",
+      "texte": "Au Canada, deux agences d'évaluation du crédit tiennent chacune un dossier sur toi. Les infos peuvent différer : vérifie les deux."
+    },
+    {
+      "titre": "Commande-le sans frais",
+      "texte": "Tu peux obtenir ton dossier gratuitement auprès de chaque agence, en ligne ou par la poste. Pas besoin de payer un abonnement."
+    },
+    {
+      "titre": "Zéro impact sur ta cote",
+      "texte": "Consulter ton propre dossier, c'est une vérification « douce ». Ta cote ne bouge pas, même si tu le fais souvent."
+    },
+    {
+      "titre": "Repère et conteste les erreurs",
+      "texte": "Compte inconnu, retard de paiement inexact, mauvaise adresse? Signale-le à l'agence concernée pour demander une correction."
+    }
+  ],
+  "legende": "As-tu déjà jeté un œil à ton dossier de crédit? 👀 Beaucoup de monde pense que ça coûte cher ou que ça fait baisser la cote de crédit. Bonne nouvelle : c'est faux sur les deux points!\n\nAvant de magasiner un char, un appart ou une première hypothèque, c'est le moment idéal pour vérifier que tout est exact. Une erreur oubliée (un compte qui n'est pas à toi, un retard qui n'a jamais eu lieu) peut te nuire sans que tu le saches. Pis si tu vois quelque chose de louche, ça peut aussi être un signe de fraude 🚨\n\nBloque-toi 20 minutes cette semaine, commande tes deux dossiers pis fais le ménage si besoin. 💪 Sauvegarde ce post pour t'en souvenir et partage-le à l'ami qui n'a jamais vérifié le sien!",
+  "hashtags": [
+    "#financepersonnelle",
+    "#quebec",
+    "#dossierdecredit",
+    "#cotedecredit",
+    "#credit",
+    "#budget",
+    "#argent"
+  ],
+  "mots_cles": [
+    "dossier de crédit",
+    "cote de crédit",
+    "cote de crédit Québec",
+    "vérifier son crédit",
+    "crédit Canada"
+  ],
+  "texte_alt": "Carrousel en 5 diapos expliquant comment vérifier gratuitement son dossier de crédit au Canada : différence entre dossier et cote, les deux agences, aucun impact sur la cote et comment contester une erreur."
+}
