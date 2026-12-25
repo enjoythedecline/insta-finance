@@ -1,0 +1,31 @@
+{
+  "categorie": "Budget",
+  "titre": "Pneus, Noël, immatriculation : arrête de te faire surprendre",
+  "accroche": "Le truc des enveloppes pour tes dépenses annuelles",
+  "diapos": [
+    {
+      "titre": "Liste tes dépenses annuelles",
+      "texte": "Pneus d'hiver, immatriculation, cadeaux des Fêtes, assurances, déménagement : note tout ce qui revient une fois par année."
+    },
+    {
+      "titre": "Estime le coût de chacune",
+      "texte": "Fouille tes relevés de l'an passé pour trouver le montant réel. Pas de relevé? Fais une estimation prudente, arrondie vers le haut."
+    },
+    {
+      "titre": "Divise par le nombre de paies",
+      "texte": "Prends le total de chaque dépense et divise-le par le nombre de paies d'ici l'échéance. Ça te donne ton montant à mettre de côté."
+    },
+    {
+      "titre": "Crée tes enveloppes",
+      "texte": "Un compte d'épargne séparé, des sous-comptes ou un simple tableur : suis combien est réservé pour chaque dépense prévue."
+    },
+    {
+      "titre": "Automatise pis oublie ça",
+      "texte": "Programme un virement automatique le jour de ta paie. Quand la facture arrive, l'argent est déjà là, sans stress ni carte de crédit."
+    }
+  ],
+  "legende": "",
+  "hashtags": [],
+  "mots_cles": [],
+  "texte_alt": ""
+}
