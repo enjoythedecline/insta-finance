@@ -1,0 +1,45 @@
+{
+  "categorie": "Épargne",
+  "titre": "Fonds d'urgence : bâtis le tien en 5 étapes",
+  "accroche": "Parce que la vie envoie pas d'avis de 30 jours.",
+  "diapos": [
+    {
+      "titre": "Fixe-toi une cible réaliste",
+      "texte": "On parle souvent de 3 à 6 mois de dépenses essentielles. Commence par un premier palier, comme 1 000 $, pis monte ensuite."
+    },
+    {
+      "titre": "Calcule tes dépenses de base",
+      "texte": "Loyer, épicerie, char, assurances, téléphone : additionne juste l'essentiel. Ce montant mensuel sert de base à ta cible."
+    },
+    {
+      "titre": "Automatise ton épargne",
+      "texte": "Programme un virement automatique le jour de ta paie. Même 25 $ par paie, ça s'accumule sans que t'aies à y penser."
+    },
+    {
+      "titre": "Garde-le accessible et séparé",
+      "texte": "Un compte distinct de ton compte chèque, facile à retirer mais pas sous ton nez. Un CELI peut aussi servir : les retraits sont libres d'impôt."
+    },
+    {
+      "titre": "Utilise-le, pis remplis-le",
+      "texte": "Perte d'emploi, bris de char, dentiste : c'est fait pour ça. Après un retrait, reprends tes virements pour revenir à ta cible."
+    }
+  ],
+  "legende": "Un fonds d'urgence, c'est le coussin financier qui t'évite de sortir la carte de crédit quand la transmission lâche un mardi matin 😅 Pas besoin d'être riche pour en bâtir un : il faut surtout un plan pis de la régularité.\n\nCommence petit avec un premier palier atteignable, calcule tes vraies dépenses essentielles, pis laisse l'automatisation faire le gros du travail 💪 L'important, c'est que l'argent soit séparé de ton compte de tous les jours, mais disponible rapidement quand t'en as besoin.\n\nEt si tu dois piger dedans, aucune culpabilité : c'est exactement à ça qu'il sert ✅ Tu reprends tes virements pis tu le remplis tranquillement. Sauvegarde ce carrousel pour ton prochain budget, pis dis-nous en commentaire : t'es rendu à quelle étape? 👇",
+  "hashtags": [
+    "#financepersonnelle",
+    "#quebec",
+    "#fondsdurgence",
+    "#epargne",
+    "#budget",
+    "#CELI",
+    "#argent"
+  ],
+  "mots_cles": [
+    "fonds d'urgence",
+    "coussin financier",
+    "épargne Québec",
+    "budget Québec",
+    "CELI débutant"
+  ],
+  "texte_alt": "Carrousel en 5 étapes pour bâtir un fonds d'urgence au Québec : fixer une cible réaliste, calculer ses dépenses de base, automatiser l'épargne, garder l'argent séparé et accessible, puis le renflouer après usage."
+}
