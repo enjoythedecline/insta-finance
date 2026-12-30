@@ -1,0 +1,46 @@
+{
+  "categorie": "Placements",
+  "titre": "Frais de gestion : l'erreur qui gruge tes placements",
+  "accroche": "Découvre ce que tu paies vraiment, en 5 étapes.",
+  "diapos": [
+    {
+      "titre": "C'est quoi, le RFG?",
+      "texte": "Le ratio des frais de gestion (RFG), c'est le pourcentage prélevé chaque année sur ton fonds. Aucune facture : c'est retiré en silence."
+    },
+    {
+      "titre": "Pourquoi ça compte autant",
+      "texte": "Les frais sont prélevés sur tout ton capital, même les années où ça baisse. Sur 20 ou 30 ans, un petit écart peut faire une grosse différence."
+    },
+    {
+      "titre": "Trouve l'Aperçu du fonds",
+      "texte": "Chaque fonds commun au Canada doit avoir un Aperçu du fonds. Le RFG y est indiqué, avec les frais d'acquisition et de rachat s'il y en a."
+    },
+    {
+      "titre": "Compare des fonds semblables",
+      "texte": "Compare des fonds qui investissent dans le même genre d'actifs. Les fonds indiciels ont souvent des frais plus bas que les fonds gérés activement."
+    },
+    {
+      "titre": "Pose des questions, sans gêne",
+      "texte": "Demande à ton conseiller combien tu paies au total et pourquoi. Tu as le droit de comprendre où va ton argent, cenne par cenne."
+    }
+  ],
+  "legende": "Les frais de gestion, c'est le détail que plein de monde oublie quand on commence à investir au Québec. 💸 Pourtant, ils sont prélevés chaque année, que ton placement monte ou descende, pis tu ne reçois jamais de facture pour te le rappeler.\n\nLa bonne nouvelle? Pas besoin d'être un pro de la finance pour les trouver. Le RFG est écrit noir sur blanc dans l'Aperçu du fonds. Prends 10 minutes, compare avec des fonds semblables et pose tes questions. C'est ton argent, t'as le droit de comprendre ce qu'il te coûte. 🔍\n\nTu savais combien tu payais en frais sur tes placements? Dis-le-nous en commentaire 👇 Sauvegarde ce carrousel pour ta prochaine rencontre avec ton conseiller, pis partage-le à un ami qui vient de commencer à investir! 📌",
+  "hashtags": [
+    "#financepersonnelle",
+    "#quebec",
+    "#placements",
+    "#fraisdegestion",
+    "#investir",
+    "#CELI",
+    "#REER",
+    "#litteratiefinanciere"
+  ],
+  "mots_cles": [
+    "frais de gestion",
+    "investir Québec",
+    "RFG fonds commun",
+    "placement débutant",
+    "FNB Canada"
+  ],
+  "texte_alt": "Carrousel en 5 étapes expliquant les frais de gestion des placements au Canada : ce qu'est le RFG, son impact à long terme, où le trouver dans l'Aperçu du fonds, comment comparer et quelles questions poser."
+}
