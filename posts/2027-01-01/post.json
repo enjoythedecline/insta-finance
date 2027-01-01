@@ -1,0 +1,44 @@
+{
+  "categorie": "Maison",
+  "titre": "Acheter une maison : 5 frais que ton budget oublie",
+  "accroche": "Le prix affiché, c'est juste le début de la facture.",
+  "diapos": [
+    {
+      "titre": "La taxe de bienvenue",
+      "texte": "Les droits de mutation sont payables à ta municipalité quelques mois après l'achat. Calcule-les d'avance selon le prix payé."
+    },
+    {
+      "titre": "Le notaire et ses frais",
+      "texte": "Au Québec, le notaire est obligatoire pour l'acte de vente et l'hypothèque. Demande une soumission à plus d'un bureau."
+    },
+    {
+      "titre": "L'inspection préachat",
+      "texte": "Pas obligatoire, mais fortement conseillée. Elle peut révéler un toit ou une fondation à refaire avant de signer."
+    },
+    {
+      "titre": "Les ajustements de taxes",
+      "texte": "Si le vendeur a déjà payé les taxes municipales et scolaires de l'année, tu lui rembourses ta part chez le notaire."
+    },
+    {
+      "titre": "Le déménagement pis le reste",
+      "texte": "Camion, assurance habitation, branchements, petites réparations : garde un coussin pour ta première semaine de proprio."
+    }
+  ],
+  "legende": "Tu rêves d'acheter une maison au Québec? 🏡 Avant de tomber en amour avec une cuisine rénovée, garde en tête que la mise de fonds, c'est pas le seul montant à sortir de tes poches.\n\nTaxe de bienvenue, notaire, inspection, ajustements de taxes, déménagement... Ces frais arrivent souvent tous en même temps, pis ça peut faire mal si t'as tout mis dans ta mise de fonds. 😅 Le truc : les estimer dès le début de ton magasinage pour savoir ce que tu peux vraiment te permettre.\n\nUn premier achat bien préparé, c'est moins de stress le jour de la signature. 🔑 Sauvegarde ce carrousel pour ton futur toi, pis partage-le à ton ami qui visite des maisons chaque fin de semaine!",
+  "hashtags": [
+    "#financepersonnelle",
+    "#quebec",
+    "#premieremaison",
+    "#immobilierquebec",
+    "#taxedebienvenue",
+    "#achatmaison",
+    "#budget"
+  ],
+  "mots_cles": [
+    "acheter une maison Québec",
+    "premier achat maison",
+    "taxe de bienvenue",
+    "frais de clôture maison"
+  ],
+  "texte_alt": "Carrousel en 5 diapos présentant les frais souvent oubliés lors de l'achat d'une maison au Québec : taxe de bienvenue, frais de notaire, inspection préachat, ajustements de taxes et déménagement."
+}
